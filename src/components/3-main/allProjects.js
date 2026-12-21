@@ -3,7 +3,7 @@ export const allProjects = [
  {
  name: "Musafer",
  category: ["Angular"],
- p: "A travel delivery platform built with Angular: residents post items they need from abroad, travelers with spare luggage space offer to carry them, and both sides coordinate through the app.",
+ p: "A full-featured e-commerce web app built with Angular. It offers a modern UI, product management, and a seamless shopping experience.",
  imgPath: "/images/Musafer.png",
  linkGithub: "https://github.com/RashaSolia/MusaferProject",
  },
@@ -60,9 +60,9 @@ export const allProjects = [
  {
  name: "Yummy App",
  category: ["JavaScript"],
- p: "Yummy App is a mobile application that provides users with diverse food recipes, making it easy to discover, cook, and enjoy delicious meals.",
+ p: "Yummy App is a web app that provides users with diverse food recipes, making it easy to discover, cook, and enjoy delicious meals.",
  imgPath: "../../../public/images/Screenshot 2025-09-23 190903.png",
- linkGithub: "https://github.com/RashaSolia/Yummmmy",
+ linkGithub: "https://github.com/RashaSolia/yummy",
  },
 
  {
