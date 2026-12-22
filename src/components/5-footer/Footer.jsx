@@ -11,15 +11,11 @@ function Footer() {
           <a href="#Projects">Projects</a>
         </li>
         <li>
-          <a href="#">Speaking</a>
-        </li>
-        <li>
-          <a href="#">Uses</a>
+          <a href="#contact">Contact</a>
         </li>
       </ul>
       <p className="subtitle">
-        © 2021 - {new Date().getFullYear()} | Built with React.js and CSS by{" "}
-        {"Ahmed Gaafer"}
+        © {new Date().getFullYear()} Rasha Solia
       </p>
     </footer>
   );
