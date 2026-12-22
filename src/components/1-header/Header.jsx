@@ -38,9 +38,6 @@ function Header() {
             <a href="#hero">About</a>
           </li>
           <li>
-            <a href="#hero"> Articles</a>
-          </li>
-          <li>
             <a href="#Projects">Projects</a>
           </li>
           {/* <li><a href="">Speaking</a></li> */}
@@ -73,9 +70,6 @@ function Header() {
             </li>
             <li>
               <a href="#hero">About</a>
-            </li>
-            <li>
-              <a href="#hero">Articles</a>
             </li>
             <li>
               <a href="#Projects">Projects</a>
