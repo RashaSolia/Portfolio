@@ -67,7 +67,7 @@ function Main() {
                 initial={{ transform: "scale(.4)" }}
                 animate={{ transform: "scale(1)" }}
                 transition={{ damping: 8, type: "spring", stiffness: 50 }}
-                key={item}
+                key={item.name}
                 className="card"
               >
                 <img src={item.imgPath} width={266} alt="project image" />
