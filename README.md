@@ -1,23 +1,31 @@
 # Portfolio
 
-My personal portfolio site: a single-page React app that lists the projects I have built, with an intro, a contact form and animated section transitions.
+My personal portfolio site: a single-page React app with the work I would show first, what I build with, and how to reach me.
 
 **Live:** https://portfolio-flame-six-91.vercel.app
 
-## Features
+## What is here
 
-- Header, hero, projects grid, contact and footer sections
-- Project cards generated from one data file (src/components/3-main/allProjects.js), grouped by category
-- Contact form through Formspree
-- Framer Motion transitions and Lottie animations
-- Custom icon font and a responsive layout
+- Hero with a short at-a-glance panel (currently, based in, open to)
+- Selected work: four projects with screenshots and Live / Code links, plus four more in a compact list
+- About, skills grouped by purpose, and an experience / education timeline
+- Contact with email and a CV download
+- Light and dark themes, remembered across visits and defaulting to the system setting
 
-## Tech stack
+## Tech
 
-React 18 · Vite · Framer Motion · Lottie · Formspree
+React 18 · Vite · hand-written CSS (no UI framework). Motion is a small IntersectionObserver reveal that turns itself off under `prefers-reduced-motion`.
 
 ## Running it
 
     npm install
     npm run dev     # http://localhost:5173
     npm run build
+    npm run preview
+
+## Structure
+
+    index.html            fonts, theme bootstrap, meta
+    src/index.css         design tokens, base, layout, sections
+    src/data.js           projects, skills, timeline content
+    src/components/       Header, Hero, Work, About, Skills, Timeline, Contact, Footer
