@@ -26,27 +26,17 @@
   --accent-soft: rgba(200, 69, 29, 0.09);
   --shadow: 0 1px 2px rgba(23, 19, 15, 0.05), 0 18px 40px -20px rgba(23, 19, 15, 0.35);
 
-  /* The colour set: five hues, each with an ink dark enough for small text on
-     the cream ground. Project identities and section washes both draw from
-     here, so no colour on the site is invented at the point of use. */
-  --c-violet: #6a4fe0;
-  --c-violet-ink: #4c34a8;
-  --c-blue: #2f5fa8;
-  --c-blue-ink: #1f4a8a;
-  --c-teal: #0d6f74;
-  --c-teal-ink: #0a5a60;
-  --c-ochre: #b07a12;
-  --c-ochre-ink: #7d5406;
-  --c-sage: #3c7a53;
-  --c-sage-ink: #2b6242;
+  /* One accent, and only one: the vermilion the site already had. Every
+     decorative colour on the page is mixed from it, so no second hue can
+     creep in. Depth comes from how far the mix is pushed, never from a new
+     colour. */
+  --accent-deep: color-mix(in oklab, var(--accent) 72%, var(--ink));
 
-  /* Washes: the same hues held back to a tint, for the ambient colour behind
-     the page. Low enough alpha that body text keeps its contrast. */
-  --w-accent: rgba(200, 69, 29, 0.3);
-  --w-violet: rgba(106, 79, 224, 0.3);
-  --w-blue: rgba(47, 95, 168, 0.24);
-  --w-teal: rgba(13, 111, 116, 0.24);
-  --w-ochre: rgba(176, 122, 18, 0.24);
+  /* Washes: the accent held back to three strengths, for the ambient colour
+     behind the page. Low enough alpha that body text keeps its contrast. */
+  --w-1: rgba(200, 69, 29, 0.3);
+  --w-2: rgba(200, 69, 29, 0.2);
+  --w-3: rgba(200, 69, 29, 0.13);
 
   --step--1: 0.8125rem;
   --step-0: 1rem;
@@ -92,25 +82,14 @@
   --accent-soft: rgba(255, 122, 69, 0.13);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 22px 44px -22px rgba(0, 0, 0, 0.8);
 
-  /* Same five hues, lifted for a dark ground. Every ink here clears 7:1 on
-     --bg, so small coloured labels stay readable. */
-  --c-violet: #a394ff;
-  --c-violet-ink: #b3a7ff;
-  --c-blue: #8fbaff;
-  --c-blue-ink: #a3c6ff;
-  --c-teal: #63ccd4;
-  --c-teal-ink: #7ad8df;
-  --c-ochre: #e6b45f;
-  --c-ochre-ink: #eec078;
-  --c-sage: #83cba1;
-  --c-sage-ink: #93d5ae;
+  /* The same single accent, lifted for a dark ground. --accent-ink clears
+     7:1 on --bg, so small coloured labels stay readable. */
+  --accent-deep: color-mix(in oklab, var(--accent) 74%, var(--ink));
 
   /* On a dark ground the washes need more presence to read at all. */
-  --w-accent: rgba(255, 122, 69, 0.26);
-  --w-violet: rgba(163, 148, 255, 0.26);
-  --w-blue: rgba(143, 186, 255, 0.22);
-  --w-teal: rgba(99, 204, 212, 0.2);
-  --w-ochre: rgba(230, 180, 95, 0.18);
+  --w-1: rgba(255, 122, 69, 0.26);
+  --w-2: rgba(255, 122, 69, 0.18);
+  --w-3: rgba(255, 122, 69, 0.12);
 }
 
 /* --------------------------------------------------------------------------
@@ -848,7 +827,7 @@ button {
 .about-aside {
   display: grid;
   gap: 1rem;
-  border-left: 1px solid color-mix(in oklab, var(--c-blue) 32%, var(--line));
+  border-left: 1px solid color-mix(in oklab, var(--accent) 30%, var(--line));
   padding-left: clamp(1.25rem, 3vw, 2rem);
 }
 
@@ -2071,9 +2050,9 @@ html.js-intro .marquee {
   background: linear-gradient(
     90deg,
     var(--accent),
-    color-mix(in oklab, var(--c-violet) 55%, var(--line-strong)) 18%,
-    color-mix(in oklab, var(--c-blue) 35%, var(--line-strong)) 42%,
-    var(--line) 72%
+    color-mix(in oklab, var(--accent) 48%, var(--line-strong)) 22%,
+    color-mix(in oklab, var(--accent) 18%, var(--line)) 46%,
+    var(--line) 76%
   );
   transform: scaleX(0);
   transform-origin: left center;
@@ -2118,49 +2097,49 @@ html:not(.has-reveal) .section-head::before {
 }
 
 /* ==========================================================================
-   19. Colour: project identities, washes, and the colour that moves
+   19. Colour: one accent, and the colour that moves
    ========================================================================== */
 
-/* ---- Project identities -------------------------------------------------
-   Each palette comes from the project's own product: Marketly's violet, the
-   storefront's navy and sky, Musafer's azure pushed to teal so it does not
-   sit beside the storefront's blue, and the warm ochre of Yummy's food
-   photography. Setting --p on the card or the case study re-points --accent
-   for everything inside it, so the chrome follows the project. */
-[data-project="marketly"] {
-  --p: var(--c-violet);
-  --p-ink: var(--c-violet-ink);
-}
-
-[data-project="storefront"] {
-  --p: var(--c-blue);
-  --p-ink: var(--c-blue-ink);
-}
-
-[data-project="musafer"] {
-  --p: var(--c-teal);
-  --p-ink: var(--c-teal-ink);
-}
-
-[data-project="yummy"] {
-  --p: var(--c-ochre);
-  --p-ink: var(--c-ochre-ink);
-}
-
+/* ---- One accent, four treatments ---------------------------------------
+   There is one colour on the site: the vermilion accent. Each project card
+   and each case study still has an identity of its own, but it is built from
+   how much of the accent the surface holds and how far the top edge runs,
+   not from a different hue. Setting the project attribute re-points --p for
+   the chrome inside it. */
 [data-project] {
-  --accent: var(--p);
-  --accent-ink: var(--p-ink);
-  --accent-soft: color-mix(in oklab, var(--p) 13%, transparent);
+  --p: var(--accent);
+  --p-ink: var(--accent-ink);
+  --p-w: 10%;
+  --p-edge: 100%;
   --p-line: color-mix(in oklab, var(--p) 26%, var(--line));
   --p-tint: color-mix(in oklab, var(--p) 8%, var(--bg-elev));
 }
 
+[data-project="marketly"] {
+  --p-w: 13%;
+  --p-edge: 100%;
+}
+
+[data-project="storefront"] {
+  --p-w: 9%;
+  --p-edge: 68%;
+}
+
+[data-project="musafer"] {
+  --p-w: 6%;
+  --p-edge: 42%;
+}
+
+[data-project="yummy"] {
+  --p-w: 16%;
+  --p-edge: 84%;
+}
+
 /* ---- The ambient wash ---------------------------------------------------
-   A soft field of colour instead of flat cream. The page-wide field is fixed,
-   so it holds still while the content moves over it and no section ever shows
-   an edge. The hero, the contact band and each case study carry a stronger
-   local pool of their own on top. Every wash sits under the text; contrast is
-   measured against the text colours, not against the wash. */
+   A soft field of the accent instead of flat cream. The hero, the work grid,
+   the contact band and each case study carry a pool of their own, and every
+   pool sits under the text: contrast is measured against the text colours,
+   not against the wash. Three strengths keep the page from going flat. */
 .hero,
 #work,
 #about,
@@ -2185,9 +2164,9 @@ html:not(.has-reveal) .section-head::before {
 .hero::before {
   inset: -3rem -12% -4rem;
   background:
-    radial-gradient(44% 52% at 0% 4%, var(--w-accent), transparent 64%),
-    radial-gradient(42% 56% at 82% -8%, var(--w-violet), transparent 66%),
-    radial-gradient(32% 36% at 56% 102%, var(--w-teal), transparent 68%);
+    radial-gradient(44% 52% at 0% 4%, var(--w-1), transparent 64%),
+    radial-gradient(42% 56% at 82% -8%, var(--w-2), transparent 66%),
+    radial-gradient(32% 36% at 56% 102%, var(--w-3), transparent 68%);
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 70%, transparent);
   mask-image: linear-gradient(180deg, transparent, #000 12%, #000 70%, transparent);
   animation: wash-drift 52s var(--ease) infinite alternate;
@@ -2216,22 +2195,22 @@ html:not(.has-reveal) .section-head::before {
 }
 
 #about::before {
-  background: radial-gradient(40% 56% at 92% 40%, var(--w-blue), transparent 70%);
+  background: radial-gradient(40% 56% at 92% 40%, var(--w-3), transparent 70%);
 }
 
 #skills::before {
-  background: radial-gradient(40% 56% at 6% 42%, var(--w-teal), transparent 70%);
+  background: radial-gradient(40% 56% at 6% 42%, var(--w-2), transparent 70%);
 }
 
 #experience::before {
-  background: radial-gradient(42% 56% at 92% 58%, var(--w-ochre), transparent 70%);
+  background: radial-gradient(42% 56% at 92% 58%, var(--w-3), transparent 70%);
 }
 
-/* One cool pool behind the work grid, fading out at both ends. */
+/* One pool behind the work grid, fading out at both ends. */
 #work::before {
   inset: -2rem -12% auto;
   height: 36rem;
-  background: radial-gradient(44% 58% at 88% 10%, var(--w-violet), transparent 70%);
+  background: radial-gradient(44% 58% at 88% 10%, var(--w-2), transparent 70%);
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 26%, #000 68%, transparent);
   mask-image: linear-gradient(180deg, transparent, #000 26%, #000 68%, transparent);
 }
@@ -2239,20 +2218,14 @@ html:not(.has-reveal) .section-head::before {
 .contact::before {
   inset: 0;
   background:
-    radial-gradient(52% 92% at 12% 8%, var(--w-accent), transparent 66%),
-    radial-gradient(46% 80% at 90% 94%, var(--w-violet), transparent 70%);
+    radial-gradient(52% 92% at 12% 8%, var(--w-1), transparent 66%),
+    radial-gradient(46% 80% at 90% 94%, var(--w-2), transparent 70%);
 }
 
 /* ---- Header ------------------------------------------------------------- */
 .header-progress {
   height: 2px;
-  background: linear-gradient(
-    90deg,
-    var(--accent),
-    var(--c-violet) 38%,
-    var(--c-blue) 66%,
-    var(--c-teal)
-  );
+  background: linear-gradient(90deg, var(--accent), var(--accent-deep));
   box-shadow: 0 0 10px color-mix(in oklab, var(--accent) 40%, transparent);
 }
 
@@ -2272,10 +2245,10 @@ html:not(.has-reveal) .section-head::before {
 
 .nav a::after {
   height: 1.5px;
-  background: linear-gradient(90deg, var(--accent), var(--c-violet));
+  background: linear-gradient(90deg, var(--accent), var(--accent-deep));
 }
 
-/* ---- Small things: eyebrows, marquee, buttons --------------------------- */
+/* ---- Small things: eyebrows, the stack strip, buttons ------------------- */
 .eyebrow::before {
   background: linear-gradient(
     90deg,
@@ -2284,8 +2257,8 @@ html:not(.has-reveal) .section-head::before {
   );
 }
 
-/* The stack strip is the one solid block of ink on the page, and the only
-   place the four project hues sit side by side. */
+/* The stack strip is the one solid block of ink on the page. Its dots carry
+   the accent at four strengths so the band still has a rhythm. */
 .marquee {
   border: 0;
   background: var(--ink);
@@ -2304,19 +2277,19 @@ html:not(.has-reveal) .section-head::before {
   top: 50%;
   right: -0.1rem;
   transform: translateY(-50%);
-  background: color-mix(in oklab, var(--accent) 60%, var(--bg));
+  background: color-mix(in oklab, var(--accent) 62%, var(--bg));
 }
 
 .marquee li:nth-child(4n + 2)::after {
-  background: color-mix(in oklab, var(--c-violet) 60%, var(--bg));
+  background: color-mix(in oklab, var(--accent) 44%, var(--bg));
 }
 
 .marquee li:nth-child(4n + 3)::after {
-  background: color-mix(in oklab, var(--c-teal) 60%, var(--bg));
+  background: color-mix(in oklab, var(--accent) 76%, var(--bg));
 }
 
 .marquee li:nth-child(4n + 4)::after {
-  background: color-mix(in oklab, var(--c-ochre) 60%, var(--bg));
+  background: color-mix(in oklab, var(--accent) 32%, var(--bg));
 }
 
 .marquee li {
@@ -2324,19 +2297,19 @@ html:not(.has-reveal) .section-head::before {
 }
 
 .marquee:hover li:nth-child(4n + 1) {
-  color: color-mix(in oklab, var(--accent) 52%, var(--bg));
+  color: color-mix(in oklab, var(--accent) 56%, var(--bg));
 }
 
 .marquee:hover li:nth-child(4n + 2) {
-  color: color-mix(in oklab, var(--c-violet) 52%, var(--bg));
+  color: color-mix(in oklab, var(--accent) 40%, var(--bg));
 }
 
 .marquee:hover li:nth-child(4n + 3) {
-  color: color-mix(in oklab, var(--c-teal) 52%, var(--bg));
+  color: color-mix(in oklab, var(--accent) 68%, var(--bg));
 }
 
 .marquee:hover li:nth-child(4n + 4) {
-  color: color-mix(in oklab, var(--c-ochre) 52%, var(--bg));
+  color: color-mix(in oklab, var(--accent) 30%, var(--bg));
 }
 
 .btn {
@@ -2348,16 +2321,12 @@ html:not(.has-reveal) .section-head::before {
   background: linear-gradient(
     135deg,
     var(--ink),
-    color-mix(in oklab, var(--ink) 78%, var(--c-violet))
+    color-mix(in oklab, var(--ink) 82%, var(--accent))
   );
 }
 
 .btn--solid:hover {
-  background: linear-gradient(
-    135deg,
-    var(--accent),
-    color-mix(in oklab, var(--c-violet) 68%, var(--accent))
-  );
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
   border-color: transparent;
 }
 
@@ -2394,26 +2363,26 @@ html:not(.has-reveal) .section-head::before {
 .spec {
   background: linear-gradient(
     168deg,
-    color-mix(in oklab, var(--c-violet) 15%, var(--bg-elev)),
-    color-mix(in oklab, var(--c-violet) 4%, var(--bg-elev)) 58%,
+    color-mix(in oklab, var(--accent) 13%, var(--bg-elev)),
+    color-mix(in oklab, var(--accent) 3%, var(--bg-elev)) 58%,
     var(--bg-elev)
   );
-  border-color: color-mix(in oklab, var(--c-violet) 30%, var(--line));
+  border-color: color-mix(in oklab, var(--accent) 28%, var(--line));
 }
 
 .spec .status::before {
-  background: var(--c-sage);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--c-sage) 22%, transparent);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent);
   animation: status-pulse 3.6s ease-in-out infinite;
 }
 
 @keyframes status-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--c-sage) 22%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent);
   }
   50% {
-    box-shadow: 0 0 0 7px color-mix(in oklab, var(--c-sage) 6%, transparent);
+    box-shadow: 0 0 0 7px color-mix(in oklab, var(--accent) 6%, transparent);
   }
 }
 
@@ -2423,7 +2392,7 @@ html:not(.has-reveal) .section-head::before {
   background: linear-gradient(
     180deg,
     var(--bg-elev) 24%,
-    color-mix(in oklab, var(--p) 9%, var(--bg-elev))
+    color-mix(in oklab, var(--p) var(--p-w), var(--bg-elev))
   );
 }
 
@@ -2434,8 +2403,8 @@ html:not(.has-reveal) .section-head::before {
     0 30px 62px -34px color-mix(in oklab, var(--p) 58%, transparent);
 }
 
-/* A colour edge across the top of each card, so the four read apart at a
-   glance even before a single label is read. */
+/* A colour edge across the top of each card. Its length is the card's own
+   measure, so four cards in one accent still read apart at a glance. */
 .card::before {
   content: "";
   position: absolute;
@@ -2444,9 +2413,9 @@ html:not(.has-reveal) .section-head::before {
   z-index: 4;
   background: linear-gradient(
     90deg,
-    var(--p),
-    color-mix(in oklab, var(--p) 62%, transparent) 46%,
-    color-mix(in oklab, var(--p) 18%, transparent)
+    var(--p) 0 var(--p-edge),
+    color-mix(in oklab, var(--p) 30%, transparent) var(--p-edge),
+    transparent 100%
   );
 }
 
@@ -2455,7 +2424,7 @@ html:not(.has-reveal) .section-head::before {
 }
 
 .card .frame-bar {
-  background: color-mix(in oklab, var(--p) 13%, var(--bg-elev));
+  background: color-mix(in oklab, var(--p) var(--p-w), var(--bg-elev));
   border-bottom-color: var(--p-line);
 }
 
@@ -2481,7 +2450,7 @@ html:not(.has-reveal) .section-head::before {
 
 .card .frame-badge {
   color: var(--p-ink);
-  background: color-mix(in oklab, var(--p) 13%, var(--bg-elev));
+  background: color-mix(in oklab, var(--p) 12%, var(--bg-elev));
   border: 1px solid var(--p-line);
   border-radius: var(--r-pill);
   padding: 0.05rem 0.4rem;
@@ -2493,7 +2462,7 @@ html:not(.has-reveal) .section-head::before {
 
 .card .chip {
   color: var(--p-ink);
-  background: color-mix(in oklab, var(--p) 11%, var(--bg-elev));
+  background: color-mix(in oklab, var(--p) 10%, var(--bg-elev));
   border-color: var(--p-line);
 }
 
@@ -2511,7 +2480,7 @@ html:not(.has-reveal) .section-head::before {
   background: linear-gradient(
     112deg,
     transparent 34%,
-    color-mix(in oklab, var(--p) 26%, transparent) 50%,
+    color-mix(in oklab, var(--p) 34%, transparent) 50%,
     transparent 66%
   );
   transform: translateX(-125%);
@@ -2558,14 +2527,15 @@ html.has-reveal .card-shell.is-in .chip:nth-child(5) {
   }
 }
 
-/* ---- Skills: one hue per group ------------------------------------------ */
+/* ---- Skills: one accent, three depths ----------------------------------- */
 .skill-group {
   --p: var(--accent);
   --p-ink: var(--accent-ink);
+  --p-w: 11%;
   --p-line: color-mix(in oklab, var(--p) 24%, var(--line));
   background: linear-gradient(
     180deg,
-    color-mix(in oklab, var(--p) 9%, var(--bg-elev)),
+    color-mix(in oklab, var(--p) var(--p-w), var(--bg-elev)),
     var(--bg-elev) 66%
   );
   border-color: var(--p-line);
@@ -2573,13 +2543,11 @@ html.has-reveal .card-shell.is-in .chip:nth-child(5) {
 }
 
 .skill-groups .skill-group:nth-child(2) {
-  --p: var(--c-blue);
-  --p-ink: var(--c-blue-ink);
+  --p-w: 6%;
 }
 
 .skill-groups .skill-group:nth-child(3) {
-  --p: var(--c-teal);
-  --p-ink: var(--c-teal-ink);
+  --p-w: 15%;
 }
 
 .skill-group:hover {
@@ -2616,15 +2584,15 @@ html.has-reveal .card-shell.is-in .chip:nth-child(5) {
   transform: translateY(-1px);
 }
 
-/* ---- Timeline: the dates and rules take the block's hue ---------------- */
+/* ---- Timeline: the accent for work, quiet ink for study ----------------- */
 #experience .timeline-block {
   --tl: var(--accent);
   --tl-ink: var(--accent-ink);
 }
 
 #experience .timeline-block + .timeline-block {
-  --tl: var(--c-blue);
-  --tl-ink: var(--c-blue-ink);
+  --tl: var(--ink-3);
+  --tl-ink: var(--ink-2);
 }
 
 .timeline-label {
@@ -2689,7 +2657,7 @@ html.has-reveal .timeline-block.is-in .tl-item:nth-of-type(4) {
 /* ---- Contact ------------------------------------------------------------ */
 .contact .mail {
   border-bottom-color: transparent;
-  background-image: linear-gradient(90deg, var(--accent), var(--c-violet));
+  background-image: linear-gradient(90deg, var(--accent), var(--accent-deep));
   background-repeat: no-repeat;
   background-size: 0% 1.5px;
   background-position: 0 100%;
@@ -2706,19 +2674,19 @@ html.has-reveal .timeline-block.is-in .tl-item:nth-of-type(4) {
   border-color: color-mix(in oklab, var(--accent) 50%, var(--line-strong));
 }
 
-/* ---- Case studies: the whole page takes the project's hue -------------- */
+/* ---- Case studies: the whole page takes the accent --------------------- */
 .case::before {
   inset: -4rem -14% auto;
   height: 40rem;
   background:
     radial-gradient(
       44% 62% at 12% 0%,
-      color-mix(in oklab, var(--p) 34%, transparent),
+      color-mix(in oklab, var(--p) 30%, transparent),
       transparent 68%
     ),
     radial-gradient(
       40% 52% at 96% 4%,
-      color-mix(in oklab, var(--p) 18%, transparent),
+      color-mix(in oklab, var(--p) 16%, transparent),
       transparent 70%
     );
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 62%, transparent);
@@ -2800,7 +2768,7 @@ html.has-reveal .timeline-block.is-in .tl-item:nth-of-type(4) {
 [data-theme="dark"] .skill-group {
   background: linear-gradient(
     180deg,
-    color-mix(in oklab, var(--p) 15%, var(--bg-elev)),
+    color-mix(in oklab, var(--p) 16%, var(--bg-elev)),
     var(--bg-elev) 66%
   );
 }
@@ -2808,7 +2776,7 @@ html.has-reveal .timeline-block.is-in .tl-item:nth-of-type(4) {
 [data-theme="dark"] .spec {
   background: linear-gradient(
     168deg,
-    color-mix(in oklab, var(--c-violet) 16%, var(--bg-elev)),
+    color-mix(in oklab, var(--accent) 15%, var(--bg-elev)),
     var(--bg-elev) 64%
   );
 }
@@ -2825,7 +2793,7 @@ html.has-reveal .timeline-block.is-in .tl-item:nth-of-type(4) {
   background: linear-gradient(
     135deg,
     var(--ink),
-    color-mix(in oklab, var(--ink) 80%, var(--c-violet))
+    color-mix(in oklab, var(--ink) 84%, var(--accent))
   );
 }
 
