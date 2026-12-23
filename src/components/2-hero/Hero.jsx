@@ -85,6 +85,17 @@ function Hero() {
             <div className="icon icon-facebook"></div>
           </a> */}
         </div>
+        <div className="CV_Container">
+          <a
+            className={`${
+              currentMode === "dark" ? "cv-Dark-button" : "cv-glass-button"
+            }`}
+            href="/Rasha-Solia-CV.pdf"
+            download="Rasha Solia - CV.pdf"
+          >
+            Download CV
+          </a>
+        </div>
       </div>
       <div className="right-section animation">
         <Lottie
