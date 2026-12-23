@@ -23,7 +23,9 @@ export default function Timeline() {
       <div className="wrap">
         <div className="section-head" data-reveal>
           <p className="eyebrow">Experience and study</p>
-          <h2 className="h2">Teaching, and the training behind it.</h2>
+          <h2 className="h2">
+            Teaching, and the <span className="serif">training</span> behind it.
+          </h2>
           <p className="lede">
             Three teaching roles, one intensive camp, one diploma and a degree.
           </p>

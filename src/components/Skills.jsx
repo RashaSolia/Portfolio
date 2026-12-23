@@ -6,7 +6,9 @@ export default function Skills() {
       <div className="wrap">
         <div className="section-head" data-reveal>
           <p className="eyebrow">Skills</p>
-          <h2 className="h2">What I reach for, and what for.</h2>
+          <h2 className="h2">
+            What I reach for, and <span className="serif">what for</span>.
+          </h2>
           <p className="lede">
             Grouped by the job each one does, rather than one long list.
           </p>
