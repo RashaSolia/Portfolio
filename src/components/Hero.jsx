@@ -1,8 +1,10 @@
+import { stack } from "../data";
 import {
   IconGitHub,
   IconLinkedIn,
   IconX,
   IconInstagram,
+  IconArrowDown,
 } from "./icons";
 
 export default function Hero() {
@@ -70,6 +72,11 @@ export default function Hero() {
               </a>
             </div>
           </div>
+
+          <a className="hero-cue" href="#work">
+            <span>Selected work</span>
+            <IconArrowDown />
+          </a>
         </div>
 
         <aside className="spec" aria-label="At a glance">
@@ -91,7 +98,25 @@ export default function Hero() {
               <dd>Teaching frontend, Python and robotics</dd>
             </div>
           </dl>
+          <p className="spec-foot">
+            <span className="mono">BSc Computer Science, 2024</span>
+          </p>
         </aside>
+      </div>
+
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          <ul>
+            {stack.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <ul>
+            {stack.map((item) => (
+              <li key={`${item}-b`}>{item}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

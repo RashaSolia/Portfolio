@@ -99,3 +99,27 @@ export function IconInstagram() {
     </svg>
   );
 }
+
+export function IconArrowDown() {
+  return (
+    <svg {...base}>
+      <path d="M12 5v14M6 13l6 6 6-6" />
+    </svg>
+  );
+}
+
+export function IconArrowLeft() {
+  return (
+    <svg {...base}>
+      <path d="M19 12H5M11 6l-6 6 6 6" />
+    </svg>
+  );
+}
+
+export function IconArrowRight() {
+  return (
+    <svg {...base}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}

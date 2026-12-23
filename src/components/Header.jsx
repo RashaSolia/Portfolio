@@ -1,20 +1,23 @@
 import { useEffect, useState } from "react";
+import { useScrollProgress } from "../lib/motion";
 import { IconSun, IconMoon, IconMenu, IconClose } from "./icons";
 
-const links = [
-  { href: "#work", label: "Work" },
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
-];
-
-export default function Header() {
+export default function Header({ variant = "home" }) {
   const [theme, setTheme] = useState(
     () => document.documentElement.dataset.theme || "light"
   );
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const progress = useScrollProgress();
+
+  const prefix = variant === "case" ? "/" : "";
+  const links = [
+    { href: `${prefix}#work`, label: "Work" },
+    { href: `${prefix}#about`, label: "About" },
+    { href: `${prefix}#skills`, label: "Skills" },
+    { href: `${prefix}#experience`, label: "Experience" },
+    { href: `${prefix}#contact`, label: "Contact" },
+  ];
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -47,7 +50,11 @@ export default function Header() {
   return (
     <header className="site-header" data-scrolled={scrolled}>
       <div className="wrap header-inner">
-        <a className="brand" href="#top" aria-label="Rasha Solia, back to top">
+        <a
+          className="brand"
+          href={variant === "case" ? "/" : "#top"}
+          aria-label="Rasha Solia, back to top"
+        >
           <span className="mark" aria-hidden="true">
             <span>RS</span>
           </span>
@@ -90,6 +97,12 @@ export default function Header() {
           </button>
         </div>
       </div>
+
+      <span
+        className="header-progress"
+        style={{ transform: `scaleX(${progress})`, opacity: progress > 0.004 ? 1 : 0 }}
+        aria-hidden="true"
+      />
 
       {open && (
         <div className="mobile-panel" id="mobile-nav">

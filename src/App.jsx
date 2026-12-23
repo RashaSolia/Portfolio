@@ -8,43 +8,20 @@ import Timeline from "./components/Timeline";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import { IconArrowUp } from "./components/icons";
+import { usePointer, useReveal } from "./lib/motion";
 import "./index.css";
 
 export default function App() {
   const [showTop, setShowTop] = useState(false);
+
+  useReveal();
+  usePointer();
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 640);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const items = Array.from(document.querySelectorAll("[data-reveal]"));
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduced || !("IntersectionObserver" in window)) {
-      items.forEach((item) => item.classList.add("is-in"));
-      return undefined;
-    }
-
-    document.documentElement.classList.add("has-reveal");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
-    );
-
-    items.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
   }, []);
 
   return (

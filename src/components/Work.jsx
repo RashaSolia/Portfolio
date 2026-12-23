@@ -1,4 +1,5 @@
 import { featured, more } from "../data";
+import ProjectMedia from "./ProjectMedia";
 import { IconArrowUpRight, IconCode } from "./icons";
 
 export default function Work() {
@@ -8,29 +9,47 @@ export default function Work() {
         <div className="section-head" data-reveal>
           <p className="eyebrow">Selected work</p>
           <h2 className="h2">
-            Four projects. Two in Angular, one React build with a team, one in
-            plain JavaScript.
+            Four projects. Two in <span className="serif">Angular</span>, one
+            React build with a team, one in plain JavaScript.
           </h2>
           <p className="lede">
             The four I would show first, with the part I built and the stack
-            each one runs on.
+            each one runs on. Three of them have a case study.
           </p>
         </div>
 
         <div className="work-grid">
           {featured.map((project, index) => (
             <article
-              className="card"
+              className="card-shell"
               key={project.id}
               data-reveal
               style={{ "--d": index % 2 }}
             >
-              <div className="shot">
-                <img src={project.image} alt={project.alt} loading="lazy" />
-              </div>
+              <div className="card tilt">
+              {project.caseStudy ? (
+                <a
+                  className="card-media"
+                  href={project.caseStudy}
+                  aria-label={`${project.name}: read the case study`}
+                >
+                  <ProjectMedia project={project} />
+                </a>
+              ) : (
+                <div className="card-media">
+                  <ProjectMedia project={project} />
+                </div>
+              )}
+
               <div className="card-body">
                 <div className="card-top">
-                  <h3>{project.name}</h3>
+                  <h3>
+                    {project.caseStudy ? (
+                      <a href={project.caseStudy}>{project.name}</a>
+                    ) : (
+                      project.name
+                    )}
+                  </h3>
                   <span className="meta">{project.meta}</span>
                 </div>
                 <p>{project.summary}</p>
@@ -42,6 +61,12 @@ export default function Work() {
                   ))}
                 </div>
                 <div className="card-links">
+                  {project.caseStudy ? (
+                    <a className="link-pair link-pair--case" href={project.caseStudy}>
+                      Case study
+                      <IconArrowUpRight />
+                    </a>
+                  ) : null}
                   {project.live ? (
                     <a
                       className="link-pair link-pair--live"
@@ -49,7 +74,8 @@ export default function Work() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Live <IconArrowUpRight />
+                      Live
+                      <IconArrowUpRight />
                     </a>
                   ) : null}
                   <a
@@ -58,9 +84,11 @@ export default function Work() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Code <IconCode />
+                    Code
+                    <IconCode />
                   </a>
                 </div>
+              </div>
               </div>
             </article>
           ))}
