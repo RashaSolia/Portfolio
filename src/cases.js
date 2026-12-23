@@ -11,6 +11,7 @@ export const caseStudies = {
     lede: "A supermarket delivery platform for shoppers and shop owners: a landing page that has to sell the service, a sign-up that has to sort people into the right role, and an operations dashboard that has to stay readable when a table runs to hundreds of rows.",
     summary:
       "React 19, Redux Toolkit and Supabase, built with a five-person team. My part was the landing page, the auth flow, the modal set and the dashboard tables.",
+    pull: "Marketly is a supermarket that comes to the door.",
     role: "Frontend developer, one of five",
     year: "2025",
     live: "",
@@ -85,6 +86,7 @@ export const caseStudies = {
     lede: "An Angular storefront that has to do the whole shopping loop against a public API: browse, filter, open a product, fill a cart, pay through a hosted session, then find the order again. In Arabic and English, server-rendered.",
     summary:
       "Angular 17, TypeScript and RxJS. The catalogue, cart, checkout, order history, account screens, route guards and HTTP interceptors, with SSR and an Arabic/English UI.",
+    pull: "The brief was the flow a real shop needs, not a gallery of components.",
     role: "Solo: design, build, deployment",
     year: "2024",
     live: "https://ecommerce-alpha-peach.vercel.app",
@@ -164,6 +166,7 @@ export const caseStudies = {
     lede: "Musafer connects two people who would otherwise never meet: a resident who needs something from abroad, and a traveler with room in a suitcase. My graduation project, graded A+.",
     summary:
       "Angular 16 with JWT auth, against a .NET API. Two roles, requests, trips, orders and shipments, with client-side search and confirmation dialogs on the actions that cannot be undone.",
+    pull: "Two roles, one dataset.",
     role: "Frontend, the Angular app",
     year: "2025",
     live: "",

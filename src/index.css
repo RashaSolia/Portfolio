@@ -2681,12 +2681,12 @@ html.has-reveal .timeline-block.is-in .tl-item:nth-of-type(4) {
   background:
     radial-gradient(
       44% 62% at 12% 0%,
-      color-mix(in oklab, var(--p) 30%, transparent),
+      color-mix(in oklab, var(--p) 12%, transparent),
       transparent 68%
     ),
     radial-gradient(
       40% 52% at 96% 4%,
-      color-mix(in oklab, var(--p) 16%, transparent),
+      color-mix(in oklab, var(--p) 6%, transparent),
       transparent 70%
     );
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 62%, transparent);
@@ -2705,22 +2705,22 @@ html.has-reveal .timeline-block.is-in .tl-item:nth-of-type(4) {
   height: 1px;
   background: linear-gradient(
     90deg,
-    color-mix(in oklab, var(--p) 60%, transparent),
-    var(--line) 62%,
+    color-mix(in oklab, var(--p) 30%, transparent),
+    var(--line) 40%,
     transparent
   );
 }
 
 .case-media .frame {
-  border-color: color-mix(in oklab, var(--p) 28%, var(--line));
+  border-color: var(--line);
   box-shadow:
     0 1px 2px rgba(23, 19, 15, 0.05),
-    0 34px 70px -42px color-mix(in oklab, var(--p) 65%, transparent);
+    0 34px 70px -46px rgba(23, 19, 15, 0.4);
 }
 
 .case-media .frame-bar {
-  background: color-mix(in oklab, var(--p) 9%, var(--bg-elev));
-  border-bottom-color: color-mix(in oklab, var(--p) 26%, var(--line));
+  background: color-mix(in oklab, var(--p) 4%, var(--bg-elev));
+  border-bottom-color: color-mix(in oklab, var(--p) 14%, var(--line));
 }
 
 .case-media .frame-dots i:first-child {
@@ -2729,15 +2729,14 @@ html.has-reveal .timeline-block.is-in .tl-item:nth-of-type(4) {
 
 .case-media .frame-badge {
   color: var(--p-ink);
-  background: color-mix(in oklab, var(--p) 13%, var(--bg-elev));
+  background: color-mix(in oklab, var(--p) 8%, var(--bg-elev));
   border: 1px solid color-mix(in oklab, var(--p) 26%, var(--line));
   border-radius: var(--r-pill);
   padding: 0.05rem 0.4rem;
 }
 
 .rail-label {
-  color: var(--p-ink);
-  opacity: 0.85;
+  color: var(--ink-3);
 }
 
 .case-next {
@@ -2826,5 +2825,120 @@ html.has-reveal .timeline-block.is-in .tl-item:nth-of-type(4) {
 
   .marquee:hover li:nth-child(n) {
     color: color-mix(in oklab, var(--bg) 58%, var(--ink));
+  }
+}
+
+/* ==========================================================================
+   20. Case pages: rhythm, and the accent as punctuation
+   ========================================================================== */
+
+/* A case page reads long by nature, so it gets more air between its parts and
+   two quiet beats: a full-width band after the screenshot that says in one
+   line what the project is, and the case's own opening line pulled out after
+   the problem, where a reader would otherwise start scrolling through text. */
+.case-hero {
+  gap: 1rem;
+  padding-top: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.case-media {
+  margin-block: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.case-body {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.case-prose {
+  gap: clamp(3rem, 6.5vw, 5rem);
+}
+
+.case-prose section {
+  gap: 1.15rem;
+}
+
+.case-next {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* ---- The quiet band ----------------------------------------------------- */
+.case-band {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-sunk);
+  padding-block: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.case-band-inner {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.case-band-summary {
+  font-size: var(--step-2);
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+
+.case-band-stack {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+.case-band-stack li {
+  display: flex;
+  align-items: center;
+}
+
+.case-band-stack li + li::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--accent) 55%, var(--line-strong));
+  margin-inline: 0.55rem;
+}
+
+/* ---- The pulled line ---------------------------------------------------- */
+.case-pull {
+  display: grid;
+  gap: 0.9rem;
+  padding-block: clamp(1.6rem, 3vw, 2.4rem);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.case-pull::before {
+  content: "";
+  width: 2rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.case-pull blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.5rem, 1.05rem + 1.7vw, 2.125rem);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+  max-width: 34ch;
+}
+
+@media (max-width: 560px) {
+  .case-band-stack {
+    font-size: 0.625rem;
+  }
+
+  .case-pull blockquote {
+    max-width: none;
   }
 }

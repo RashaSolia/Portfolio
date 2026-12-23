@@ -64,6 +64,21 @@ export default function CaseStudy({ study }) {
             <ProjectMedia project={media} eager />
           </div>
 
+          <section className="case-band" aria-label="At a glance">
+            <div className="wrap case-band-inner">
+              <p className="case-band-summary" data-reveal>
+                {study.summary}
+              </p>
+              <ul className="case-band-stack" data-reveal>
+                {study.stackGroups
+                  .flatMap((group) => group.items)
+                  .map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+              </ul>
+            </div>
+          </section>
+
           <div className="wrap case-body">
             <aside className="case-rail" aria-label="At a glance">
               <div className="rail-block">
@@ -111,6 +126,12 @@ export default function CaseStudy({ study }) {
                   </p>
                 ))}
               </section>
+
+              {study.pull ? (
+                <figure className="case-pull" data-reveal>
+                  <blockquote>{study.pull}</blockquote>
+                </figure>
+              ) : null}
 
               <section data-reveal>
                 <p className="eyebrow">What I built</p>
