@@ -23,6 +23,7 @@ export default function Work() {
             <article
               className="card-shell"
               key={project.id}
+              data-project={project.id}
               data-reveal
               style={{ "--d": index % 2 }}
             >

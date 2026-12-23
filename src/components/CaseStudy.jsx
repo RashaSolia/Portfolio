@@ -25,7 +25,7 @@ export default function CaseStudy({ study }) {
       <Header variant="case" />
 
       <main>
-        <article className="case">
+        <article className="case" data-project={study.id}>
           <header className="wrap case-hero">
             <a className="back" href="/#work">
               <IconArrowLeft />
