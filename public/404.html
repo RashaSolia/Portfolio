@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found — Rasha Solia</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f3ee;
+        --bg-elev: #fffdfa;
+        --ink: #17130f;
+        --ink-2: #57504a;
+        --ink-3: #8b8177;
+        --line: #e2dad0;
+        --line-strong: #cec4b7;
+        --accent: #c8451d;
+        --accent-ink: #a53613;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #100f0e;
+          --bg-elev: #181614;
+          --ink: #f3efe9;
+          --ink-2: #b3a99e;
+          --ink-3: #7c736a;
+          --line: #2b2723;
+          --line-strong: #3d3833;
+          --accent: #ff7a45;
+          --accent-ink: #ff9469;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+      main {
+        width: 100%;
+        max-width: 44rem;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.6875rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        margin: 0 0 1.5rem;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 1.5rem;
+        height: 1px;
+        background: var(--line-strong);
+      }
+      .code {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-style: italic;
+        font-size: clamp(4rem, 16vw, 9rem);
+        line-height: 0.8;
+        color: var(--accent);
+        margin: 0 0 0.5rem;
+        letter-spacing: -0.03em;
+      }
+      h1 {
+        font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        font-weight: 600;
+        margin: 0 0 1rem;
+        max-width: 20ch;
+      }
+      h1 em {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-style: italic;
+        font-weight: 400;
+      }
+      p.lede {
+        margin: 0 0 2rem;
+        color: var(--ink-2);
+        max-width: 42ch;
+        font-size: 1.0625rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+      a.btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.15rem;
+        border-radius: 999px;
+        border: 1px solid var(--line-strong);
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+      a.btn:hover {
+        border-color: var(--ink);
+      }
+      a.btn--solid {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
+      }
+      a.btn--solid:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .foot {
+        margin-top: 3rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.6875rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .foot a {
+        color: var(--ink-2);
+        text-decoration: none;
+      }
+      .foot a:hover {
+        color: var(--accent-ink);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Error 404</p>
+      <p class="code">404</p>
+      <h1>This page isn&rsquo;t <em>one of mine</em>.</h1>
+      <p class="lede">
+        The link may be old, or the page may have moved. Everything that is
+        meant to be here is one click away.
+      </p>
+      <div class="actions">
+        <a class="btn btn--solid" href="/">Back to the home page</a>
+        <a class="btn" href="/#work">See the work</a>
+      </div>
+      <div class="foot">
+        <span>Rasha Solia &middot; Frontend developer</span>
+        <span><a href="mailto:rashasolia@gmail.com">rashasolia@gmail.com</a></span>
+      </div>
+    </main>
+  </body>
+</html>

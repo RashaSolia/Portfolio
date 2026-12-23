@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Commerce Storefront — case study | Rasha Solia</title>
+    <meta name="description" content="An Angular 17 storefront built end to end: catalogue, cart, hosted-payment checkout, order history, JWT auth with guards and interceptors, Arabic and English, server-side rendering." />
+    <link rel="canonical" href="https://portfolio-flame-six-91.vercel.app/work/storefront/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Rasha Solia" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/favicon.svg" color="#c8451d" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Rasha Solia" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content="https://portfolio-flame-six-91.vercel.app/work/storefront/" />
+    <meta property="og:title" content="E-Commerce Storefront — Angular 17" />
+    <meta property="og:description" content="Catalogue, cart, checkout, order history, guards and interceptors, bilingual UI and SSR. A case study by Rasha Solia." />
+    <meta property="og:image" content="https://portfolio-flame-six-91.vercel.app/og/storefront.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="E-Commerce Storefront — Angular 17" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="E-Commerce Storefront — Angular 17" />
+    <meta name="twitter:description" content="Catalogue, cart, checkout, order history, guards and interceptors, bilingual UI and SSR. A case study by Rasha Solia." />
+    <meta name="twitter:image" content="https://portfolio-flame-six-91.vercel.app/og/storefront.png" />
+
+    <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#100f0e" media="(prefers-color-scheme: dark)" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme =
+            stored ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light");
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body data-page="case" data-case="storefront">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

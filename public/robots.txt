@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-flame-six-91.vercel.app/sitemap.xml
