@@ -10,7 +10,11 @@ function Contact() {
       </h1>
       <p className="subtitle">
         The contact form is being updated. For now, the quickest way to reach me
-        is on{" "}
+        is by email at{" "}
+        <a className="email-link" href="mailto:rashasolia@gmail.com">
+          rashasolia@gmail.com
+        </a>
+        , or on{" "}
         <a
           href="https://www.linkedin.com/in/rashasolia1112/"
           target="_blank"
