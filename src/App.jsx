@@ -1,39 +1,75 @@
 import { useEffect, useState } from "react";
-import Header from "./components/1-header/Header";
-import Hero from "./components/2-hero/Hero";
-import Main from "./components/3-main/Main";
-import Contact from "./components/4-contact/Contact";
-import Footer from "./components/5-footer/Footer";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import Work from "./components/Work";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Timeline from "./components/Timeline";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import { IconArrowUp } from "./components/icons";
 import "./index.css";
-function App() {
-  const [showArrow_up, setShowArrow_up] = useState(false)
+
+export default function App() {
+  const [showTop, setShowTop] = useState(false);
+
   useEffect(() => {
-   window.addEventListener("scroll", ()=>{  
-    if(window.scrollY>300){
-      setShowArrow_up(true);
-    }else{
-      setShowArrow_up(false);
+    const onScroll = () => setShowTop(window.scrollY > 640);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const items = Array.from(document.querySelectorAll("[data-reveal]"));
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      items.forEach((item) => item.classList.add("is-in"));
+      return undefined;
     }
-   });
-  }, [])
+
+    document.documentElement.classList.add("has-reveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+    );
+
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div  id="header" className="container">
-      <Header />
-      <div className="divider" />
-      <Hero />
-      <div className="divider" />
-      <Main />
-      <div className="divider" />
-
-      <Contact />
-      <div className="divider" />
-
-      <Footer />
-      <a href="#header" style={{opacity: showArrow_up ? 1 : 0}}>
-        <button className="icon-keyboard_arrow_up upper" />
+    <>
+      <a className="skip" href="#work">
+        Skip to work
       </a>
-    </div>
+      <Header />
+      <main>
+        <Hero />
+        <Work />
+        <About />
+        <Skills />
+        <Timeline />
+        <Contact />
+      </main>
+      <Footer />
+      <a
+        className="to-top"
+        href="#top"
+        data-show={showTop}
+        aria-label="Back to top"
+      >
+        <IconArrowUp />
+      </a>
+    </>
   );
 }
-
-export default App;
